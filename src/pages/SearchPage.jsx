@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import MovieCard from '../components/MovieCard'; // Правильный путь к компоненту
 
 const API_KEY = '9d50415c';
@@ -6,9 +7,11 @@ const HISTORY_KEY = 'movieSearchHistory';
 const HISTORY_LIMIT = 5;
 
 function SearchPage() {
-  const [query, setQuery] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlQuery = searchParams.get('q') || ''; 
+  const [query, setQuery] = useState(urlQuery);
   const [movies, setMovies] = useState([]);
-  const [status, setStatus] = useState('idle'); // idle, loading, error, success
+  const [status, setStatus] = useState('idle');
   const [error, setError] = useState(null);
 
   // Пагинация: текущая страница и общее число результатов
@@ -41,6 +44,12 @@ function SearchPage() {
     }
   }, [history]);
 
+  useEffect(() => {
+    if (urlQuery) {
+      setLastQuery(urlQuery);
+      fetchMovies(urlQuery, 1);
+    }
+  }, [urlQuery]);
   // Функция запроса к OMDb с поддержкой страницы
   const fetchMovies = async (searchQuery, pageNum = 1) => {
     setStatus('loading');
@@ -96,6 +105,9 @@ function SearchPage() {
     setPage(1);
     setLastQuery(trimmed);
     saveToHistory(trimmed);
+    
+    // Меняем URL: /search?q=Matrix (п. 1 доп. заданий)
+    setSearchParams({ q: trimmed }); 
     fetchMovies(trimmed, 1);
   };
 
