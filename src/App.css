@@ -1,0 +1,134 @@
+.navbar {
+  display: flex;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+.navbar a.active {
+  color: #b91c1c;
+  text-decoration: underline;
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.search-bar button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-bar button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+
+.movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.movie-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding-bottom: 12px;
+}
+
+.movie-card img {
+  width: 100%;
+  display: block;
+}
+
+.movie-card h3 {
+  margin: 12px 12px 4px;
+  font-size: 16px;
+}
+
+.movie-card p {
+  margin: 0 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+/* Стили для страницы деталей фильма */
+.movie-details {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.details-content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.details-content img {
+  width: 300px;
+  border-radius: 8px;
+  flex-shrink: 0; /* Чтобы постер не сжимался */
+}
+
+.details-info h1 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 28px;
+}
+
+.details-info p {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Кнопка "Назад" как навигационная ссылка */
+.btn-back {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 24px;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.btn-back:hover {
+  color: #b91c1c;
+}
